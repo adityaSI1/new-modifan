@@ -1,0 +1,992 @@
+/* ==========================================================================
+   INDONESIA NEUROSCIENCE INSTITUTE (INI) - MEMBER PORTAL DESIGN
+   Fidelity: 100% Matching Screenshot (Dr. Sari Wulandari Dashboard)
+   ========================================================================== */
+
+.member-layout {
+  display: flex;
+  min-height: calc(100vh - 120px);
+  background-color: #F8FAFC;
+  width: 100%;
+  position: relative;
+}
+
+/* Sidebar styling */
+.member-sidebar {
+  width: 270px;
+  min-width: 270px;
+  background: #FFFFFF;
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  z-index: 1030;
+}
+
+.sidebar-header {
+  padding: 20px 18px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-brand-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sidebar-brand-subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 12px 10px;
+  flex-grow: 1;
+}
+
+.sidebar-menu li {
+  margin-bottom: 4px;
+}
+
+.sidebar-menu a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  color: #475569;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.sidebar-menu a:hover {
+  background: var(--very-light-blue);
+  color: var(--blue);
+}
+
+.sidebar-menu a.active {
+  background: var(--blue);
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 10px rgba(21, 101, 192, 0.25);
+}
+
+.sidebar-menu a i,
+.sidebar-menu a svg {
+  font-size: 17px;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.sidebar-menu .logout-link {
+  color: #EF4444;
+  margin-top: 10px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 12px;
+}
+
+.sidebar-menu .logout-link:hover {
+  background: #FEF2F2;
+  color: #DC2626 !important;
+}
+
+/* Main Content Area */
+.member-main {
+  flex-grow: 1;
+  padding: 28px 32px 60px;
+  min-width: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Member Top Welcome Hero */
+.member-hero-card {
+  background: 
+    linear-gradient(110deg, rgba(8, 22, 53, 0.92) 0%, rgba(9, 35, 78, 0.86) 45%, rgba(13, 62, 138, 0.70) 100%),
+    url('../images/neuroscience-banner.jpg') center center / cover no-repeat;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: var(--radius-lg, 16px);
+  color: #FFFFFF;
+  padding: 34px 38px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 28px;
+  box-shadow: 0 16px 36px -6px rgba(8, 26, 61, 0.45);
+}
+
+.member-hero-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.22) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.member-hero-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #38BDF8 0%, #0284C7 50%, transparent 100%);
+  opacity: 0.8;
+}
+
+.member-hero-left {
+  position: relative;
+  z-index: 2;
+}
+
+.member-hero-left .welcome-small {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #38BDF8;
+  text-transform: uppercase;
+}
+
+.member-hero-left h1 {
+  font-size: 32px;
+  font-weight: 800;
+  margin: 4px 0 2px;
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.member-hero-left h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(224, 242, 254, 0.92);
+  margin-bottom: 12px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.member-hero-left p {
+  font-size: 13.5px;
+  color: rgba(241, 245, 249, 0.9);
+  max-width: 520px;
+  line-height: 1.6;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.member-hero-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  position: relative;
+  z-index: 2;
+}
+
+.member-hero-tagline {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #BAE6FD;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.member-hero-brain-box {
+  width: 250px;
+  height: 145px;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.member-hero-brain-box img, .member-hero-brain-box svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.member-hero-brain-box:hover img {
+  transform: scale(1.05);
+}
+
+/* Metric Cards Strip */
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.metric-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.metric-icon-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 18px;
+}
+
+.metric-icon-green { background: #DCFCE7; color: #16A34A; }
+.metric-icon-blue { background: var(--light-blue); color: var(--blue); }
+.metric-icon-purple { background: #F3E8FF; color: #9333EA; }
+
+.metric-info .metric-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.metric-info .metric-value {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.metric-info .metric-sub {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Two Column Dashboard Grid */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+/* Section Header in Member Area */
+.dash-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.dash-card-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.dash-card-link {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Digital Membership Card Preview */
+.membership-card-preview {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F0F6FF 100%);
+  border: 1px solid #BFDBFE;
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: 0 6px 16px rgba(21, 101, 192, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.card-badge-type {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.card-body-row {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.member-avatar-box {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.member-avatar-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.member-details h4 {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 2px;
+}
+
+.member-details .m-type {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.member-meta-grid {
+  font-size: 11px;
+  color: #334155;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 2px 14px;
+}
+
+.card-qr-box {
+  margin-left: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card-qr-box .qr-img {
+  width: 72px;
+  height: 72px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 3px;
+  background: #FFFFFF;
+}
+
+.card-qr-box span {
+  font-size: 9px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.card-motto {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed #CBD5E1;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--blue);
+  text-align: left;
+}
+
+/* Quick Links Grid */
+.quick-links-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.quick-link-box {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: all 0.2s ease;
+}
+
+.quick-link-box:hover {
+  border-color: var(--blue);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.ql-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quick-link-box h5 {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.quick-link-box p {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+.quick-link-box .arrow-link {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--blue);
+  align-self: flex-start;
+}
+
+/* Timeline Activity */
+.activity-timeline {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  position: relative;
+  padding-bottom: 18px;
+}
+
+.timeline-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 32px;
+  left: 17px;
+  bottom: 0;
+  width: 2px;
+  background: var(--border-color);
+}
+
+.timeline-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--light-blue);
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+.timeline-content {
+  flex-grow: 1;
+}
+
+.timeline-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.timeline-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.timeline-time {
+  font-size: 11px;
+  color: #94A3B8;
+  white-space: nowrap;
+  text-align: right;
+}
+
+/* Announcements & Events Widget */
+.widget-box {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.announcement-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.announcement-row:last-child {
+  border-bottom: none;
+}
+
+.announcement-thumb {
+  width: 60px;
+  height: 50px;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.announcement-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.announcement-info h6 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 2px 0;
+}
+
+.announcement-info p {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* Community Bottom Banner */
+.member-banner-bottom {
+  background: linear-gradient(90deg, #092e66 0%, #1565C0 100%);
+  border-radius: var(--radius-md);
+  color: #FFFFFF;
+  padding: 24px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+
+.m-banner-content h4 {
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.m-banner-content p {
+  font-size: 12.5px;
+  color: rgba(255,255,255,0.85);
+}
+
+/* ==========================================================================
+   HIGH-TECH SCIENCE MEMBERSHIP CARD & ACCREDITED CERTIFICATE
+   ========================================================================== */
+
+.sci-membership-badge {
+  position: relative;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #051937 0%, #0B3A82 40%, #155BB5 75%, #08295c 100%);
+  color: #FFFFFF;
+  padding: 24px 28px;
+  border: 1.5px solid rgba(147, 197, 253, 0.4);
+  box-shadow: 0 20px 45px -10px rgba(11, 58, 130, 0.45), 0 1px 0 rgba(255, 255, 255, 0.2) inset;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sci-membership-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 24px 50px -10px rgba(11, 58, 130, 0.55), 0 1px 0 rgba(255, 255, 255, 0.3) inset;
+}
+
+.sci-card-grid-pattern {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: 
+    radial-gradient(rgba(56, 189, 248, 0.18) 1.2px, transparent 1.2px),
+    linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 16px 16px, 32px 32px, 32px 32px;
+  pointer-events: none;
+}
+
+.sci-card-glow {
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.sci-chip-motif {
+  width: 44px;
+  height: 32px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 50%, #D97706 100%);
+  border: 1px solid #B45309;
+  position: relative;
+  display: inline-block;
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.7), 0 2px 4px rgba(0,0,0,0.25);
+  flex-shrink: 0;
+}
+
+.sci-chip-motif::before {
+  content: '';
+  position: absolute;
+  top: 6px; bottom: 6px; left: 0; right: 0;
+  border-top: 1px solid #92400E;
+  border-bottom: 1px solid #92400E;
+}
+
+.sci-chip-motif::after {
+  content: '';
+  position: absolute;
+  left: 12px; right: 12px; top: 0; bottom: 0;
+  border-left: 1px solid #92400E;
+  border-right: 1px solid #92400E;
+}
+
+.sci-hologram-strip {
+  height: 5px;
+  background: linear-gradient(90deg, #38BDF8, #818CF8, #C084FC, #F472B6, #38BDF8);
+  border-radius: 3px;
+  background-size: 250% 100%;
+  animation: hologramShift 5s linear infinite;
+  margin: 12px 0 14px;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.4);
+}
+
+.card-embossed-number {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #FFFFFF;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+}
+
+.card-meta-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #94A3B8;
+  margin-bottom: 2px;
+}
+
+.card-meta-val {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+/* Sisi Belakang Kartu Anggota (Card Back Side) */
+.sci-card-back {
+  background: linear-gradient(135deg, #030F24 0%, #071E4A 45%, #0B2C6E 80%, #051430 100%);
+  border: 1.5px solid rgba(147, 197, 253, 0.4);
+}
+
+.sci-magnetic-stripe {
+  height: 40px;
+  background: #020617;
+  border-top: 1px solid #1E293B;
+  border-bottom: 1px solid #1E293B;
+  margin: 10px -28px 16px;
+  position: relative;
+}
+
+.sci-magnetic-stripe::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  height: 16px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.06), rgba(255,255,255,0.01));
+}
+
+.sci-official-seal {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px dashed #38BDF8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #38BDF8;
+  background: rgba(56, 189, 248, 0.08);
+  transform: rotate(-8deg);
+  text-transform: uppercase;
+  line-height: 1.1;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+}
+
+.card-signature-box {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  height: 26px;
+  position: relative;
+  margin-bottom: 4px;
+}
+
+.card-signature-cursive {
+  font-family: 'Brush Script MT', 'Dancing Script', 'Segoe Script', cursive, sans-serif;
+  font-size: 17px;
+  color: #93C5FD;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.official-letterhead {
+  border-bottom: 3px double #0B3A82;
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+}
+
+/* Accredited Academic Certificate Layout */
+.academic-certificate-frame {
+  background: #FFFFFF;
+  border: 8px double #0B3A82;
+  padding: 40px;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  position: relative;
+  color: #0F172A;
+}
+
+.academic-certificate-frame::before {
+  content: '';
+  position: absolute;
+  top: 10px; left: 10px; right: 10px; bottom: 10px;
+  border: 1px solid #CBD5E1;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   MOBILE & TABLET RESPONSIVENESS (BOOTSTRAP 5 COMPLIANT)
+   ========================================================================== */
+
+@media (max-width: 991.98px) {
+  .member-layout {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .member-sidebar {
+    width: 280px !important;
+    min-width: 280px !important;
+  }
+
+  .member-main {
+    max-width: 100% !important;
+    padding: 16px 14px 48px !important;
+    width: 100% !important;
+  }
+
+  /* Member Hero */
+  .member-hero-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px 18px;
+    gap: 18px;
+  }
+  .member-hero-left p {
+    max-width: 100%;
+  }
+  .member-hero-right {
+    margin-top: 10px;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+  }
+  .member-hero-tagline {
+    text-align: center;
+    font-size: 11px;
+    margin-bottom: 12px;
+  }
+  .member-hero-brain-box {
+    width: 100%;
+    max-width: 280px;
+    height: 120px;
+  }
+
+  /* Membership Card preview & science badge */
+  .membership-card-preview .card-body-row {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+  }
+  .membership-card-preview .card-top-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+  .member-meta-grid {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    text-align: center;
+  }
+
+  .sci-membership-badge {
+    padding: 16px 14px;
+    border-radius: 14px;
+  }
+
+  /* Timeline & Announcement */
+  .timeline-item {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .timeline-time {
+    text-align: left;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .member-hero-left h1 {
+    font-size: 22px !important;
+  }
+  .member-hero-left h3 {
+    font-size: 14px !important;
+  }
+  .member-hero-left p {
+    font-size: 12px !important;
+  }
+  .member-main {
+    padding: 12px 10px 40px !important;
+  }
+  .card {
+    padding: 16px !important;
+  }
+  .sci-card-number {
+    font-size: 14px !important;
+    letter-spacing: 2px !important;
+  }
+}
+
+/* Print optimizations (Forces full background colors and single-page card print) */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  @page {
+    size: auto;
+    margin: 10mm;
+  }
+
+  html, body {
+    background: #FFFFFF !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  .no-print,
+  .member-sidebar,
+  .top-bar-legal,
+  .site-header,
+  .site-footer,
+  .btn,
+  .d-lg-none,
+  header,
+  footer,
+  nav {
+    display: none !important;
+  }
+
+  .member-layout {
+    display: block !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: auto !important;
+  }
+
+  .member-main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  .printable-area {
+    margin: 20px auto !important;
+    max-width: 580px !important;
+    width: 100% !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .sci-membership-badge {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    background: linear-gradient(135deg, #051937 0%, #0B3A82 40%, #155BB5 75%, #08295c 100%) !important;
+    color: #FFFFFF !important;
+    border: 1.5px solid #1E3A8A !important;
+    box-shadow: none !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .sci-card-grid-pattern {
+    display: block !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .sci-chip-motif {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 50%, #D97706 100%) !important;
+  }
+
+  .sci-hologram-strip {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    background: linear-gradient(90deg, #38BDF8, #818CF8, #C084FC, #F472B6, #38BDF8) !important;
+  }
+
+  .badge {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+
+

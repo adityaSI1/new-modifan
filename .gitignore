@@ -1,0 +1,19 @@
+# Dependencies
+/node_modules/
+/vendor/
+
+# Sensitive configuration & FTP keys
+.vscode/sftp.json
+.env
+.env.*
+
+# Temporary / Scratch files
+/scratch/
+
+# Logs & cache
+*.log
+.cache/
+
+# OS specific files
+Thumbs.db
+.DS_Store

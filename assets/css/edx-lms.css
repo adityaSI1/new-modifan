@@ -1,0 +1,591 @@
+/* ==============================================================================
+   INI ACADEMY - edX STYLED DESIGN SYSTEM & COMPONENT LIBRARY
+   Modern, Accessible, Ultra-Crisp, Fully Responsive
+   ============================================================================== */
+
+:root {
+  --edx-navy: #0B132B;
+  --edx-navy-dark: #070D1E;
+  --edx-teal: #008272;
+  --edx-teal-hover: #006659;
+  --edx-crimson: #D23F57;
+  --edx-red: #B92534;
+  --edx-blue: #0056B3;
+  --edx-bg: #F8FAFC;
+  --edx-card-bg: #FFFFFF;
+  --edx-border: #E2E8F0;
+  --edx-border-light: #F1F5F9;
+  --edx-text-dark: #0F172A;
+  --edx-text-body: #334155;
+  --edx-text-muted: #64748B;
+  --edx-radius: 8px;
+  --edx-radius-lg: 12px;
+  --edx-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --edx-shadow-hover: 0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 8px 10px -6px rgba(15, 23, 42, 0.08);
+}
+
+/* Base edX container */
+.edx-body {
+  font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--edx-text-dark);
+  background-color: var(--edx-bg);
+}
+
+/* ==============================================================================
+   1. edX HERO BANNER (Search & Discovery)
+   ============================================================================== */
+.edx-hero {
+  background: linear-gradient(135deg, #07162C 0%, #0F2B48 50%, #002D38 100%);
+  border-radius: var(--edx-radius-lg);
+  color: #FFFFFF;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(7, 22, 44, 0.15);
+}
+
+.edx-hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0, 130, 114, 0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.edx-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #38BDF8;
+}
+
+.edx-hero-title {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+}
+
+@media (min-width: 992px) {
+  .edx-hero-title {
+    font-size: 2.35rem;
+  }
+}
+
+.edx-hero-subtitle {
+  color: #CBD5E1;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 650px;
+  margin-bottom: 1.5rem;
+}
+
+/* edX Hero Search Box */
+.edx-hero-search {
+  background: #FFFFFF;
+  border-radius: 999px;
+  padding: 6px 8px 6px 20px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  max-width: 580px;
+}
+
+.edx-hero-search input {
+  border: none;
+  outline: none;
+  font-size: 14px;
+  width: 100%;
+  color: var(--edx-text-dark);
+  background: transparent;
+}
+
+.edx-hero-search input::placeholder {
+  color: #94A3B8;
+}
+
+.edx-hero-search button {
+  background: var(--edx-teal);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-weight: 700;
+  font-size: 13.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.edx-hero-search button:hover {
+  background: var(--edx-teal-hover);
+  transform: translateY(-1px);
+}
+
+/* ==============================================================================
+   2. edX FILTER SIDEBAR
+   ============================================================================== */
+.edx-filter-card {
+  background: #FFFFFF;
+  border: 1px solid var(--edx-border);
+  border-radius: var(--edx-radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--edx-shadow);
+}
+
+.edx-filter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--edx-border);
+  margin-bottom: 1rem;
+}
+
+.edx-filter-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--edx-text-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.edx-filter-clear {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--edx-teal);
+  text-decoration: none;
+}
+
+.edx-filter-clear:hover {
+  text-decoration: underline;
+}
+
+.edx-filter-group {
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--edx-border-light);
+}
+
+.edx-filter-group:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.edx-filter-group-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--edx-text-dark);
+  margin-bottom: 0.65rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.edx-filter-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--edx-text-body);
+  text-decoration: none;
+  transition: all 0.15s ease;
+  margin-bottom: 2px;
+}
+
+.edx-filter-link:hover {
+  background: #F1F5F9;
+  color: var(--edx-text-dark);
+}
+
+.edx-filter-link.active {
+  background: rgba(0, 130, 114, 0.1);
+  color: var(--edx-teal);
+  font-weight: 700;
+}
+
+.edx-filter-count {
+  font-size: 11px;
+  background: #F1F5F9;
+  color: #64748B;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.edx-filter-link.active .edx-filter-count {
+  background: var(--edx-teal);
+  color: #FFFFFF;
+}
+
+/* ==============================================================================
+   3. edX COURSE CARDS (Iconic edX Look)
+   ============================================================================== */
+.edx-course-card {
+  background: var(--edx-card-bg);
+  border: 1px solid var(--edx-border);
+  border-radius: var(--edx-radius);
+  overflow: hidden;
+  box-shadow: var(--edx-shadow);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+}
+
+.edx-course-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--edx-shadow-hover);
+  border-color: #CBD5E1;
+}
+
+/* Top colored accent line on hover */
+.edx-course-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--edx-teal);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  z-index: 5;
+}
+
+.edx-course-card:hover::before {
+  opacity: 1;
+}
+
+.edx-course-thumb-wrapper {
+  position: relative;
+  width: 100%;
+  height: 175px;
+  background: #0F172A;
+  overflow: hidden;
+}
+
+.edx-course-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.edx-course-card:hover .edx-course-thumb {
+  transform: scale(1.04);
+}
+
+/* edX Institution / Partner Banner */
+.edx-partner-banner {
+  padding: 10px 16px 2px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.edx-partner-name {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--edx-text-muted);
+}
+
+.edx-course-content {
+  padding: 6px 16px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.edx-course-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--edx-text-dark);
+  line-height: 1.35;
+  margin-bottom: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 40px;
+}
+
+.edx-course-card:hover .edx-course-title {
+  color: var(--edx-teal);
+}
+
+.edx-course-desc {
+  font-size: 12.5px;
+  color: var(--edx-text-body);
+  line-height: 1.5;
+  margin-bottom: 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 36px;
+}
+
+.edx-instructor-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  margin-bottom: 12px;
+  border-top: 1px dashed var(--edx-border-light);
+}
+
+.edx-instructor-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--edx-border);
+}
+
+.edx-instructor-info {
+  overflow: hidden;
+  line-height: 1.2;
+}
+
+.edx-instructor-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--edx-text-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.edx-instructor-title {
+  font-size: 10.5px;
+  color: var(--edx-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* edX Bottom Meta Strip */
+.edx-meta-strip {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--edx-border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.edx-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  color: var(--edx-text-muted);
+}
+
+.edx-price-tag {
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.edx-price-free {
+  color: var(--edx-teal);
+}
+
+.edx-price-paid {
+  color: var(--edx-navy);
+}
+
+.edx-skp-badge {
+  background: rgba(0, 130, 114, 0.1);
+  color: var(--edx-teal);
+  border: 1px solid rgba(0, 130, 114, 0.2);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ==============================================================================
+   4. edX COURSE LEARNING CLASSROOM (course-view.php)
+   ============================================================================== */
+.edx-lms-header {
+  background: #0B132B;
+  color: #FFFFFF;
+  padding: 14px 20px;
+  border-radius: var(--edx-radius-lg);
+  margin-bottom: 1.5rem;
+  box-shadow: var(--edx-shadow);
+}
+
+/* edX Horizontal Unit Navigation Ribbon */
+.edx-unit-ribbon {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #FFFFFF;
+  border: 1px solid var(--edx-border);
+  border-radius: var(--edx-radius);
+  padding: 8px 12px;
+  margin-bottom: 1rem;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.edx-unit-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--edx-text-body);
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.edx-unit-step:hover {
+  background: #F1F5F9;
+  color: var(--edx-text-dark);
+}
+
+.edx-unit-step.active {
+  background: #0F172A;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.edx-unit-step.completed {
+  color: var(--edx-teal);
+}
+
+/* edX Course Outline Accordion */
+.edx-outline-card {
+  background: #FFFFFF;
+  border: 1px solid var(--edx-border);
+  border-radius: var(--edx-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--edx-shadow);
+}
+
+.edx-outline-header {
+  background: #0B132B;
+  color: #FFFFFF;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.edx-outline-item {
+  border-bottom: 1px solid var(--edx-border-light);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: background 0.15s ease;
+  font-size: 13px;
+  text-decoration: none;
+  color: var(--edx-text-dark);
+}
+
+.edx-outline-item:hover {
+  background: #F8FAFC;
+}
+
+.edx-outline-item.active {
+  background: rgba(0, 130, 114, 0.08);
+  border-left: 4px solid var(--edx-teal);
+  font-weight: 700;
+  color: var(--edx-teal);
+}
+
+/* Responsive container controls */
+.member-content-main {
+  flex-grow: 1;
+  min-width: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.edx-unit-ribbon::-webkit-scrollbar {
+  height: 4px;
+}
+
+.edx-unit-ribbon::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+
+.nav-tabs.card-header-tabs {
+  overflow-x: auto;
+  white-space: nowrap;
+  flex-wrap: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.nav-tabs.card-header-tabs::-webkit-scrollbar {
+  height: 4px;
+}
+
+.nav-tabs.card-header-tabs::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1199.98px) {
+  .edx-outline-card.sticky-top {
+    position: static !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .edx-lms-header {
+    padding: 12px 16px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .edx-hero-title {
+    font-size: 1.5rem;
+  }
+  .edx-hero-search {
+    flex-direction: column;
+    border-radius: var(--edx-radius);
+    padding: 10px;
+    gap: 8px;
+  }
+  .edx-hero-search button {
+    width: 100%;
+    justify-content: center;
+  }
+  .member-content-main {
+    padding: 12px !important;
+  }
+}

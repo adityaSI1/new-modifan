@@ -1,0 +1,52 @@
+# ==============================================================================
+# INDONESIA NEUROSCIENCE INSTITUTE (INI) - ROBOTS.TXT
+# Optimized for Googlebot, Bingbot, Slurp (Yahoo), DuckDuckBot, YandexBot & Baiduspider
+# ==============================================================================
+
+User-agent: *
+Disallow: /admin/
+Disallow: /member/
+Disallow: /api/
+Disallow: /app/
+Disallow: /includes/
+Disallow: /scratch/
+Disallow: /login
+Disallow: /login.php
+Disallow: /register
+Disallow: /register.php
+Disallow: /forgot-password
+Disallow: /forgot-password.php
+Disallow: /reset-password
+Disallow: /reset-password.php
+Disallow: /payment
+Disallow: /payment.php
+Disallow: /step3-verify
+Disallow: /step3-verify.php
+Disallow: /step4-approval
+Disallow: /step4-approval.php
+Disallow: /complete-application
+Disallow: /complete-application.php
+Disallow: /*?*search_token*
+Disallow: /*?*csrf_token*
+
+# Explicitly Allow Static Assets & Public Resources
+Allow: /assets/
+Allow: /uploads/
+Allow: /*.css$
+Allow: /*.js$
+Allow: /*.png$
+Allow: /*.jpg$
+Allow: /*.jpeg$
+Allow: /*.svg$
+Allow: /*.webp$
+Allow: /*.gif$
+Allow: /*.woff2$
+Allow: /*.woff$
+Allow: /*.ttf$
+
+# Crawl-Delay for polite crawling on high traffic bots
+Crawl-delay: 1
+
+# XML Sitemaps
+Sitemap: https://ini-sf.org/sitemap.xml
+Sitemap: https://ini-sf.org/sitemap.php

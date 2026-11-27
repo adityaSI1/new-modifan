@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" height="60" width="240">
+  <g transform="translate(10, 8)">
+    <!-- WSO Ribbon & Brain Profile Motif -->
+    <path d="M12 36 C8 24, 14 10, 26 8 C36 6, 42 14, 40 24 C38 32, 28 38, 18 42 Z" fill="#E11D48"/>
+    <path d="M22 6 C32 6, 38 14, 36 22 C34 30, 26 36, 16 38 C24 34, 30 26, 30 18 C30 12, 26 8, 22 6 Z" fill="#0284C7"/>
+    <path d="M16 22 C18 16, 24 14, 28 16 C32 18, 30 24, 26 28 C22 30, 18 26, 16 22 Z" fill="#FFFFFF"/>
+    <circle cx="24" cy="20" r="3" fill="#092A5E"/>
+  </g>
+  <!-- Text: World Stroke Organization -->
+  <text x="58" y="25" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="900" font-size="13" fill="#E11D48" letter-spacing="0.3">WORLD STROKE</text>
+  <text x="58" y="39" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="800" font-size="12" fill="#092A5E" letter-spacing="0.3">ORGANIZATION</text>
+  <text x="58" y="50" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="600" font-size="7.5" fill="#64748B" letter-spacing="0.8">GLOBAL STROKE ALLIANCE</text>
+</svg>

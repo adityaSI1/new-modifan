@@ -1,0 +1,1640 @@
+/* ==========================================================================
+   INDONESIA NEUROSCIENCE INSTITUTE (INI) — TRAVEL EASE EDITORIAL REDESIGN
+   Adapted from Dribbble #23483272 layout craft onto INI Primary Brand Palette:
+   #061E42 / #082B5A (Deep Navy), #0B3A82 (Navy), #1565C0 (Medical Blue),
+   #60A5FA / #93C5FD (Editorial Highlights), #EAF3FF / #F6FAFF / #FFFFFF.
+   Strictly scoped to .home-arch so native .main-header & .site-footer stay 100% intact.
+   ========================================================================== */
+
+body.is-home-redesign {
+  --ini-obsidian-navy: #061E42;
+  --ini-deep-navy: #082B5A;
+  --ini-navy: #0B3A82;
+  --ini-surface-card: #0C326B;
+  --ini-surface-lift: #103D80;
+  --ini-blue: #1565C0;
+  --ini-blue-hover: #0D47A1;
+  --ini-accent: #60A5FA;
+  --ini-accent-soft: #93C5FD;
+  --ini-light-blue: #EAF3FF;
+  --ini-very-light-blue: #F6FAFF;
+  --ini-white: #FFFFFF;
+  --ini-text-light: #F8FAFC;
+  --ini-text-muted-light: rgba(234, 243, 255, 0.76);
+  --ini-border-subtle: rgba(255, 255, 255, 0.14);
+  --ini-border-photo: rgba(234, 243, 255, 0.28);
+  --ini-radius-btn: 6px;
+  --ini-radius-card: 14px;
+  --ini-radius-glass: 18px;
+  --ini-font-home: 'DM Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  background-color: var(--ini-obsidian-navy);
+  color: var(--ini-text-light);
+}
+
+body.is-home-redesign .home-arch {
+  font-family: var(--ini-font-home);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(21, 101, 192, 0.22) 0%, transparent 42%),
+    radial-gradient(circle at 88% 52%, rgba(96, 165, 250, 0.12) 0%, transparent 38%),
+    linear-gradient(180deg, #061E42 0%, #082B5A 48%, #061E42 100%);
+  color: var(--ini-text-light);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Anti-FOUC Reveal Guards */
+html.ini-anim-js:not(.ini-anim-ready) [data-ini-split],
+html.ini-anim-js:not(.ini-anim-ready) [data-ini-reveal] {
+  opacity: 0;
+}
+
+.ini-split-line-mask {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.ini-split-line {
+  display: block;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   SHARED EDITORIAL LAYOUT & TYPOGRAPHY (TRAVEL EASE GRAMMAR)
+   ========================================================================== */
+
+.ini-te-wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.ini-te-section {
+  position: relative;
+  padding: clamp(64px, 7.5vw, 104px) 0;
+}
+
+.ini-te-h2 {
+  font-size: clamp(1.95rem, 3.2vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+  margin: 0 0 18px;
+}
+
+.ini-te-accent {
+  color: var(--ini-accent);
+}
+
+.ini-te-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ini-accent-soft);
+  margin-bottom: 12px;
+}
+
+/* Travel Ease signature 2px vertical left-border intro block */
+.ini-te-bordered-copy {
+  border-left: 2px solid var(--ini-accent);
+  padding-left: 16px;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: var(--ini-text-muted-light);
+  max-width: 54ch;
+  margin: 0;
+}
+
+.ini-te-subcopy {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ini-text-muted-light);
+}
+
+/* Crisp 6px Travel Ease Buttons */
+.ini-te-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 24px;
+  border-radius: var(--ini-radius-btn);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.24s ease, border-color 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), color 0.24s ease;
+}
+
+.ini-te-btn-primary {
+  background-color: var(--ini-blue);
+  color: #FFFFFF !important;
+}
+
+.ini-te-btn-primary:hover {
+  background-color: var(--ini-blue-hover);
+  transform: translateY(-2px);
+}
+
+.ini-te-btn-ghost {
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.ini-te-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.6);
+  transform: translateY(-2px);
+}
+
+.ini-te-btn-white {
+  background: #FFFFFF;
+  color: var(--ini-deep-navy) !important;
+}
+
+.ini-te-btn-white:hover {
+  background: var(--ini-light-blue);
+  transform: translateY(-2px);
+}
+
+.ini-te-btn .ini-arrow {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ini-te-btn:hover .ini-arrow {
+  transform: translateX(4px);
+}
+
+.ini-te-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ini-accent-soft);
+  text-decoration: none;
+  transition: color 0.2s ease, gap 0.2s ease;
+}
+
+.ini-te-link:hover {
+  color: #FFFFFF;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   SECTION 1: FULL-BLEED ATMOSPHERIC HERO + SEAMLESS VERTICAL DISSOLVE
+   ========================================================================== */
+
+.ini-te-hero {
+  position: relative;
+  min-height: calc(100vh - 76px);
+  display: flex;
+  align-items: center;
+  padding: clamp(56px, 7vh, 88px) 0 clamp(96px, 12vh, 140px);
+  overflow: hidden;
+  background-color: var(--ini-obsidian-navy);
+}
+
+.ini-te-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.ini-te-hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 5.6s ease-out;
+}
+
+.ini-te-hero-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ini-te-hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+/* Travel Ease signature bottom dissolve into #061E42 + left reading scrim */
+.ini-te-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(6, 30, 66, 0.42) 0%, rgba(6, 30, 66, 0.16) 35%, rgba(6, 30, 66, 0.78) 80%, #061E42 100%),
+    linear-gradient(90deg, rgba(6, 30, 66, 0.92) 0%, rgba(6, 30, 66, 0.76) 44%, rgba(6, 30, 66, 0.25) 78%, rgba(6, 30, 66, 0.45) 100%);
+}
+
+.ini-te-hero-copy {
+  max-width: 650px;
+}
+
+.ini-te-hero-h1 {
+  font-size: clamp(2.45rem, 4.6vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.07;
+  letter-spacing: -0.036em;
+  color: #FFFFFF;
+  margin: 0 0 22px;
+}
+
+.ini-te-hero-sub {
+  font-size: clamp(0.98rem, 1.15vw, 1.08rem);
+  line-height: 1.66;
+  color: rgba(234, 243, 255, 0.86);
+  max-width: 52ch;
+  margin: 0 0 32px;
+}
+
+.ini-te-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   SECTION 2: ASYMMETRIC 55/45 SPLIT ("WHAT INI OFFERS" — PROGRAMS + PHOTO STACK)
+   ========================================================================== */
+
+.ini-te-offer-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.ini-te-offer-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 30px 0 28px;
+}
+
+.ini-te-feature-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border-radius: 10px;
+  background: rgba(11, 58, 130, 0.34);
+  border: 1px solid var(--ini-border-subtle);
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.ini-te-feature-item:hover,
+.ini-te-feature-item.is-active {
+  background: rgba(21, 101, 192, 0.45);
+  border-color: var(--ini-accent);
+  transform: translateY(-3px);
+}
+
+.ini-te-feature-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(96, 165, 250, 0.16);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  color: var(--ini-accent-soft);
+  font-size: 16px;
+}
+
+.ini-te-feature-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #FFFFFF;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.ini-te-feature-desc {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ini-text-muted-light);
+  margin: 0;
+}
+
+/* Signature right column: 3 vertically stacked rounded photo cards with 1px light border */
+.ini-te-photo-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ini-te-stack-card {
+  position: relative;
+  border-radius: var(--ini-radius-card);
+  border: 1px solid var(--ini-border-photo);
+  overflow: hidden;
+  aspect-ratio: 16 / 8.8;
+  background: var(--ini-deep-navy);
+  transition: border-color 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ini-te-stack-card.is-highlighted {
+  border-color: var(--ini-accent);
+  transform: translateX(-6px);
+}
+
+.ini-te-stack-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 24%;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ini-te-stack-card:hover img {
+  transform: scale(1.04);
+}
+
+.ini-te-stack-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 28px 16px 12px;
+  background: linear-gradient(180deg, transparent 0%, rgba(6, 30, 66, 0.9) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ini-te-stack-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.ini-te-stack-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(147, 197, 253, 0.4);
+  background: rgba(8, 43, 90, 0.72);
+  color: var(--ini-accent-soft);
+}
+
+/* ==========================================================================
+   SECTION 3: CENTERED FILTERABLE 3-COL SHOWCASE ("LET'S EXPLORE NEUROSCIENCE")
+   ========================================================================== */
+
+.ini-te-center-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 30px;
+}
+
+.ini-te-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 36px;
+}
+
+.ini-te-filter-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 9px 18px;
+  border-radius: var(--ini-radius-btn);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: rgba(234, 243, 255, 0.75);
+  cursor: pointer;
+  transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease;
+}
+
+.ini-te-filter-btn:hover {
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.ini-te-filter-btn.is-active {
+  background-color: var(--ini-blue);
+  border-color: var(--ini-blue);
+  color: #FFFFFF;
+}
+
+.ini-te-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.ini-te-showcase-card {
+  border-radius: var(--ini-radius-card);
+  overflow: hidden;
+  background-color: var(--ini-surface-card);
+  border: 1px solid var(--ini-border-subtle);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+}
+
+.ini-te-showcase-card.is-hidden-by-filter {
+  display: none;
+}
+
+.ini-te-showcase-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(96, 165, 250, 0.5);
+}
+
+.ini-te-showcase-thumb {
+  aspect-ratio: 16 / 10.5;
+  overflow: hidden;
+  background: var(--ini-deep-navy);
+  position: relative;
+}
+
+.ini-te-showcase-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ini-te-showcase-card:hover .ini-te-showcase-thumb img {
+  transform: scale(1.06);
+}
+
+/* Flush dark card body matching Travel Ease Destination Cards */
+.ini-te-showcase-body {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.ini-te-showcase-title {
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #FFFFFF;
+  margin: 0 0 8px;
+}
+
+.ini-te-showcase-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ini-te-showcase-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--ini-text-muted-light);
+}
+
+.ini-te-showcase-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.ini-te-outline-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(147, 197, 253, 0.38);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ini-accent-soft);
+}
+
+/* ==========================================================================
+   SECTION 4: FULL-BLEED SCENIC BAND + FROSTED GLASS TIMELINE CARD
+   ========================================================================== */
+
+.ini-te-glass-band {
+  position: relative;
+  padding: clamp(68px, 8vw, 112px) 0;
+  overflow: hidden;
+  border-top: 1px solid var(--ini-border-subtle);
+  border-bottom: 1px solid var(--ini-border-subtle);
+}
+
+.ini-te-glass-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.ini-te-glass-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ini-te-glass-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(6, 30, 66, 0.94) 0%, rgba(6, 30, 66, 0.78) 48%, rgba(8, 43, 90, 0.56) 100%);
+}
+
+.ini-te-glass-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(28px, 4.5vw, 56px);
+  align-items: center;
+}
+
+.ini-te-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 22px 0 18px;
+}
+
+.ini-te-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.3);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.ini-te-dot.is-active {
+  width: 22px;
+  background: #FFFFFF;
+}
+
+.ini-te-pager-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ini-te-sq-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: rgba(6, 30, 66, 0.72);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.ini-te-sq-arrow:hover {
+  background: var(--ini-blue);
+  border-color: var(--ini-accent);
+}
+
+/* Signature Frosted Glass Itinerary Overlay Card */
+.ini-te-glass-card {
+  background: rgba(8, 43, 90, 0.62);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--ini-radius-glass);
+  padding: clamp(20px, 2.8vw, 32px);
+}
+
+.ini-te-glass-panel {
+  display: none;
+}
+
+.ini-te-glass-panel.is-active {
+  display: block;
+}
+
+.ini-te-timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: relative;
+}
+
+.ini-te-timeline-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 104px;
+  gap: 14px;
+  align-items: center;
+  position: relative;
+}
+
+.ini-te-node-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: center;
+}
+
+.ini-te-node-col::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  bottom: -24px;
+  width: 1.5px;
+  background: rgba(147, 197, 253, 0.35);
+}
+
+.ini-te-timeline-row:last-child .ini-te-node-col::after {
+  display: none;
+}
+
+.ini-te-node-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ini-accent);
+  border: 3px solid var(--ini-deep-navy);
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.55);
+  position: relative;
+  z-index: 2;
+}
+
+.ini-te-node-dot.is-urgent {
+  background: #EF4444;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.55);
+}
+
+.ini-te-tl-thumb {
+  width: 104px;
+  height: 68px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: var(--ini-deep-navy);
+}
+
+.ini-te-tl-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ini-te-tl-urgent-tile {
+  width: 104px;
+  height: 68px;
+  border-radius: 10px;
+  background: #DC2626;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  text-align: center;
+  padding: 6px;
+}
+
+/* ==========================================================================
+   SECTION 5: ASYMMETRIC 36/64 PEEKING CAROUSEL (LEADERSHIP + MEMBERS + FAQ)
+   ========================================================================== */
+
+.ini-te-peek-grid {
+  display: grid;
+  grid-template-columns: 0.72fr 1.28fr;
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+
+.ini-te-quote-mark-wrap {
+  position: relative;
+}
+
+.ini-te-big-quote {
+  position: absolute;
+  top: -38px;
+  left: -14px;
+  font-size: 130px;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(147, 197, 253, 0.14);
+  pointer-events: none;
+  user-select: none;
+}
+
+.ini-te-president-mini {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(11, 58, 130, 0.45);
+  border: 1px solid var(--ini-border-subtle);
+}
+
+.ini-te-president-mini img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border: 2px solid var(--ini-accent);
+  flex-shrink: 0;
+}
+
+.ini-te-peek-carousel-wrap {
+  overflow: hidden;
+  padding-bottom: 4px;
+}
+
+.ini-te-peek-slide {
+  width: min(360px, 84%) !important;
+  height: auto;
+}
+
+.ini-te-voice-card {
+  background: var(--ini-surface-card);
+  border: 1px solid var(--ini-border-subtle);
+  border-radius: 12px;
+  padding: 22px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ini-te-stars {
+  color: #FBBF24;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+/* Integrated Architectural FAQ Strip */
+.ini-te-faq-grid {
+  margin-top: 52px;
+  padding-top: 40px;
+  border-top: 1px solid var(--ini-border-subtle);
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+
+.ini-faq-item {
+  border-bottom: 1px solid var(--ini-border-subtle);
+}
+
+.ini-faq-toggle {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 18px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ini-faq-q-left {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.ini-faq-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ini-accent);
+}
+
+.ini-faq-q-text {
+  font-size: 15px;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+
+.ini-faq-plus {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border-radius: 6px;
+  background: rgba(96, 165, 250, 0.16);
+  color: var(--ini-accent-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ini-faq-item.is-open .ini-faq-plus {
+  background: var(--ini-blue);
+  color: #FFFFFF;
+}
+
+.ini-faq-answer-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ini-faq-item.is-open .ini-faq-answer-wrap {
+  grid-template-rows: 1fr;
+}
+
+.ini-faq-answer-inner {
+  overflow: hidden;
+}
+
+.ini-faq-answer-body {
+  padding: 0 12px 18px 34px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ini-text-muted-light);
+}
+
+/* ==========================================================================
+   SECTION 6: 50/50 EXPERIENCE + 4 KPI COUNT-UP + NEUROLOGIST FINDER & VERIFY
+   ========================================================================== */
+
+.ini-te-exp-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: clamp(32px, 5vw, 68px);
+  align-items: center;
+  margin-bottom: clamp(40px, 5vw, 60px);
+}
+
+.ini-te-exp-photo {
+  border-radius: var(--ini-radius-card);
+  border: 1px solid var(--ini-border-photo);
+  overflow: hidden;
+  aspect-ratio: 4 / 3.4;
+  background: var(--ini-deep-navy);
+}
+
+.ini-te-exp-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ini-te-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--ini-border-subtle);
+}
+
+.ini-te-kpi-num {
+  font-size: clamp(1.75rem, 2.7vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+}
+
+.ini-te-kpi-num.is-accent {
+  color: var(--ini-accent);
+}
+
+.ini-te-kpi-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ini-text-muted-light);
+  margin-top: 4px;
+}
+
+/* Unified Public Tools Row: Neurologist Finder + Instant Credential Verification */
+.ini-te-tools-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.ini-te-tool-panel {
+  border-radius: var(--ini-radius-card);
+  border: 1px solid var(--ini-border-subtle);
+  background: rgba(11, 58, 130, 0.56);
+  padding: clamp(22px, 3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.home-arch .ini-select-arch {
+  background-color: #FFFFFF;
+  padding: 10px 12px;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  color: var(--ini-deep-navy);
+  font-size: 13px;
+  font-weight: 500;
+  width: 100%;
+  cursor: pointer;
+}
+
+.ini-verify-box {
+  background: #FFFFFF;
+  color: var(--ini-deep-navy);
+  border-radius: 10px;
+  padding: clamp(18px, 2.5vw, 24px);
+  margin-top: 18px;
+}
+
+/* ==========================================================================
+   SECTION 7: PARTNERS BAR + TRAVEL EASE CTA & DIGEST STRIP
+   ========================================================================== */
+
+/* Clean light contrast shelf strictly for SVG Partner Logos so multi-color seals stay razor sharp */
+.ini-te-partners-card {
+  background: var(--ini-very-light-blue);
+  border: 1px solid #D6E6FB;
+  border-radius: var(--ini-radius-card);
+  padding: clamp(22px, 3vw, 34px);
+  margin-bottom: clamp(44px, 5.5vw, 68px);
+  color: var(--ini-deep-navy);
+}
+
+.ini-partner-slide {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: auto !important;
+}
+
+.ini-partner-logo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 2px 6px;
+}
+
+.ini-partner-logo-link img {
+  max-height: 38px;
+  width: auto;
+  max-width: 145px;
+  object-fit: contain;
+  filter: grayscale(100%) opacity(0.8);
+  transition: filter 0.25s ease, transform 0.25s ease;
+}
+
+.ini-partner-logo-link:hover img {
+  filter: grayscale(0%) opacity(1);
+  transform: translateY(-2px);
+}
+
+.ini-partner-sq-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--ini-navy);
+  opacity: 0.25;
+  flex-shrink: 0;
+}
+
+.ini-carousel-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #D6E6FB;
+}
+
+.ini-progress-track {
+  flex: 1;
+  max-width: 260px;
+  height: 2px;
+  background: #D6E6FB;
+}
+
+.ini-progress-fill {
+  height: 100%;
+  width: 24%;
+  background: var(--ini-deep-navy);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ini-sq-btn-light {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: var(--ini-deep-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ini-sq-btn-light:hover {
+  background: var(--ini-deep-navy);
+  border-color: var(--ini-deep-navy);
+  color: #FFFFFF;
+}
+
+/* Bottom Conversion Strip matching Travel Ease Footer Top & Newsletter Bar */
+.ini-te-prefooter {
+  background: linear-gradient(180deg, #082B5A 0%, #0A336E 100%);
+  border-top: 1px solid var(--ini-border-subtle);
+  padding: clamp(44px, 5.5vw, 72px) 0;
+}
+
+.ini-te-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--ini-border-subtle);
+  margin-bottom: 32px;
+}
+
+.ini-te-digest-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+/* Signature white input + solid blue Subscribe button */
+.ini-newsletter-form {
+  display: flex;
+  border-radius: var(--ini-radius-btn);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: #FFFFFF;
+}
+
+.ini-newsletter-form input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: #FFFFFF;
+  color: var(--ini-deep-navy);
+  padding: 12px 16px;
+  font-size: 13.5px;
+  outline: none;
+}
+
+.ini-newsletter-form input::placeholder {
+  color: #64748B;
+}
+
+.ini-newsletter-feedback {
+  font-size: 12.5px;
+  margin-top: 8px;
+  min-height: 18px;
+  color: var(--ini-accent-soft);
+}
+
+/* ==========================================================================
+   PRESIDENT SCIENTIFIC VISION MODAL
+   ========================================================================== */
+
+.ini-vision-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 30, 66, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 2500;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.ini-vision-modal.is-open {
+  display: flex;
+}
+
+.ini-vision-dialog {
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: var(--ini-radius-card);
+  max-width: 620px;
+  width: 100%;
+  padding: clamp(24px, 3.5vw, 40px);
+  position: relative;
+  color: var(--ini-deep-navy);
+}
+
+.ini-vision-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  border: 1px solid #CBD5E1;
+  background: var(--ini-very-light-blue);
+  color: var(--ini-deep-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ini-vision-close:hover {
+  background: var(--ini-deep-navy);
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   RESPONSIVE RULES
+   ========================================================================== */
+
+@media (max-width: 991px) {
+  .ini-te-hero {
+    min-height: auto;
+    padding: 56px 0 72px;
+  }
+  .ini-te-offer-grid,
+  .ini-te-glass-grid,
+  .ini-te-peek-grid,
+  .ini-te-faq-grid,
+  .ini-te-exp-grid,
+  .ini-te-tools-grid,
+  .ini-te-digest-grid {
+    grid-template-columns: 1fr;
+  }
+  .ini-te-showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ini-te-kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .ini-te-wrap {
+    padding: 0 16px;
+  }
+  .ini-te-offer-features,
+  .ini-te-showcase-grid {
+    grid-template-columns: 1fr;
+  }
+  .ini-te-timeline-row {
+    grid-template-columns: 22px minmax(0, 1fr);
+  }
+  .ini-te-tl-thumb,
+  .ini-te-tl-urgent-tile {
+    display: none;
+  }
+  .ini-faq-answer-body {
+    padding-left: 16px;
+  }
+  .ini-newsletter-form {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.ini-anim-js:not(.ini-anim-ready) [data-ini-split],
+  html.ini-anim-js:not(.ini-anim-ready) [data-ini-reveal] {
+    opacity: 1 !important;
+  }
+  .ini-te-hero-slide {
+    transition: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   SUBPAGE TRAVEL EASE ARCHITECTURE (.home-arch.ini-subpage)
+   Cohesive atmospheric subheroes, frosted glass navigation, and dark panels
+   strictly sharing the INI Deep Navy palette & Travel Ease visual grammar.
+   ========================================================================== */
+
+.ini-te-subhero {
+  position: relative;
+  min-height: clamp(320px, 40vh, 420px);
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(48px, 6vw, 72px) 0 clamp(44px, 5.5vw, 64px);
+  overflow: hidden;
+  background-color: var(--ini-obsidian-navy);
+}
+
+.ini-te-subhero .ini-te-hero-scrim {
+  background:
+    linear-gradient(180deg, rgba(6, 30, 66, 0.48) 0%, rgba(6, 30, 66, 0.42) 38%, rgba(6, 30, 66, 0.88) 84%, #061E42 100%),
+    linear-gradient(90deg, rgba(6, 30, 66, 0.94) 0%, rgba(6, 30, 66, 0.78) 48%, rgba(6, 30, 66, 0.34) 85%, rgba(6, 30, 66, 0.5) 100%);
+}
+
+.ini-te-breadcrumbs {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ini-text-muted-light);
+  margin-bottom: 14px;
+}
+
+.ini-te-breadcrumbs a {
+  color: var(--ini-accent-soft);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.ini-te-breadcrumbs a:hover {
+  color: #FFFFFF;
+}
+
+.ini-te-subhero-h1 {
+  font-size: clamp(2.05rem, 3.6vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.09;
+  letter-spacing: -0.032em;
+  color: #FFFFFF;
+  margin: 0 0 16px;
+}
+
+/* Sticky Subnav Bar / Filter Strip */
+.ini-te-subnav-bar {
+  position: sticky;
+  top: 76px;
+  z-index: 95;
+  background: rgba(6, 30, 66, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--ini-border-subtle);
+  border-bottom: 1px solid var(--ini-border-subtle);
+  padding: 12px 0;
+}
+
+.ini-te-subnav-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ini-te-subnav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: var(--ini-radius-btn);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(11, 58, 130, 0.32);
+  color: var(--ini-text-muted-light);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.ini-te-subnav-link:hover,
+.ini-te-subnav-link.is-active {
+  background: var(--ini-blue);
+  border-color: var(--ini-accent);
+  color: #FFFFFF;
+}
+
+/* Elevated Deep Navy & Frosted Panels */
+.ini-te-panel {
+  border-radius: var(--ini-radius-card);
+  background-color: var(--ini-surface-card);
+  border: 1px solid var(--ini-border-subtle);
+  padding: clamp(22px, 3vw, 34px);
+}
+
+.ini-te-panel-glass {
+  border-radius: var(--ini-radius-glass);
+  background: rgba(11, 58, 130, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: clamp(22px, 3vw, 34px);
+}
+
+.ini-te-light-island {
+  border-radius: var(--ini-radius-card);
+  background: #FFFFFF;
+  color: #082B5A;
+  border: 1px solid #D6E6FB;
+  padding: clamp(22px, 3vw, 34px);
+}
+
+/* Shared Responsive Grids for Subpages */
+.ini-te-sidebar-split {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 44px);
+  align-items: start;
+}
+
+.ini-te-sidebar-card {
+  position: sticky;
+  top: 100px;
+  border-radius: var(--ini-radius-card);
+  background: rgba(11, 58, 130, 0.42);
+  border: 1px solid var(--ini-border-subtle);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ini-te-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ini-te-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ini-te-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Profile Cards (Leadership & Experts) */
+.ini-te-profile-card {
+  border-radius: var(--ini-radius-card);
+  background: var(--ini-surface-card);
+  border: 1px solid var(--ini-border-subtle);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+}
+
+.ini-te-profile-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(96, 165, 250, 0.55);
+}
+
+.ini-te-profile-photo {
+  position: relative;
+  aspect-ratio: 4 / 3.5;
+  overflow: hidden;
+  background: var(--ini-deep-navy);
+}
+
+.ini-te-profile-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 15%;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ini-te-profile-card:hover .ini-te-profile-photo img {
+  transform: scale(1.04);
+}
+
+.ini-te-profile-tag {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: rgba(6, 30, 66, 0.85);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(147, 197, 253, 0.45);
+  color: var(--ini-accent-soft);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ini-te-profile-body {
+  padding: 18px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.ini-te-social-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ini-te-social-sq {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(6, 30, 66, 0.55);
+  color: var(--ini-accent-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 13.5px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.ini-te-social-sq:hover {
+  background: var(--ini-blue);
+  border-color: var(--ini-accent);
+  color: #FFFFFF;
+}
+
+/* Subpage Inputs, Selects & Data Tables */
+.home-arch .ini-te-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ini-accent-soft);
+  margin-bottom: 6px;
+}
+
+.home-arch .ini-te-input,
+.home-arch .ini-te-textarea {
+  width: 100%;
+  background: rgba(6, 30, 66, 0.72);
+  border: 1px solid rgba(147, 197, 253, 0.28);
+  border-radius: 6px;
+  color: #FFFFFF;
+  padding: 11px 14px;
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.home-arch .ini-te-input::placeholder,
+.home-arch .ini-te-textarea::placeholder {
+  color: rgba(234, 243, 255, 0.52);
+}
+
+.home-arch .ini-te-input:focus,
+.home-arch .ini-te-textarea:focus {
+  border-color: var(--ini-accent);
+  background: rgba(6, 30, 66, 0.92);
+}
+
+.ini-te-filter-bar {
+  border-radius: var(--ini-radius-card);
+  background: rgba(11, 58, 130, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 16px;
+  margin-bottom: 32px;
+}
+
+.ini-te-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.ini-te-table th {
+  text-align: left;
+  padding: 12px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ini-accent-soft);
+  border-bottom: 1px solid var(--ini-border-subtle);
+}
+
+.ini-te-table td {
+  padding: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.ini-te-table tr:last-child td {
+  border-bottom: none;
+}
+
+.ini-te-table tbody tr:hover td {
+  background: rgba(21, 101, 192, 0.18);
+}
+
+/* Tier Card Accent */
+.ini-te-tier-card {
+  border-radius: var(--ini-radius-card);
+  background: var(--ini-surface-card);
+  border: 1px solid var(--ini-border-subtle);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  transition: transform 0.28s ease, border-color 0.25s ease;
+}
+
+.ini-te-tier-card.is-featured {
+  background: linear-gradient(180deg, rgba(21, 101, 192, 0.45) 0%, var(--ini-surface-card) 100%);
+  border-color: var(--ini-accent);
+}
+
+.ini-te-tier-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Subpage Modal Reset for sharp readable white dialog over Deep Navy backdrop */
+.ini-te-modal-backdrop,
+#resourceReaderModal.ini-te-modal-backdrop,
+#newsReaderModal.ini-te-modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 30, 66, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.ini-te-modal-dialog {
+  background: #FFFFFF;
+  color: #082B5A;
+  border-radius: var(--ini-radius-card);
+  border: 1px solid #CBD5E1;
+  max-width: 640px;
+  width: 100%;
+  overflow: hidden;
+}
+
+@media (max-width: 991px) {
+  .ini-te-sidebar-split,
+  .ini-te-grid-4,
+  .ini-te-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ini-te-sidebar-split {
+    grid-template-columns: 1fr;
+  }
+  .ini-te-sidebar-card {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .ini-te-subnav-bar {
+    position: static;
+  }
+}
+
+@media (max-width: 767px) {
+  .ini-te-grid-2,
+  .ini-te-grid-3,
+  .ini-te-grid-4 {
+    grid-template-columns: 1fr;
+  }
+}

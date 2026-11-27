@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A192F"/>
+      <stop offset="50%" stop-color="#0B3A82"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+    <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bgGrad)"/>
+  
+  <!-- Scientific Grid -->
+  <g stroke="#1E3A8A" stroke-width="0.8" opacity="0.3">
+    <line x1="0" y1="100" x2="800" y2="100"/>
+    <line x1="0" y1="200" x2="800" y2="200"/>
+    <line x1="0" y1="300" x2="800" y2="300"/>
+    <line x1="0" y1="400" x2="800" y2="400"/>
+    <line x1="200" y1="0" x2="200" y2="500"/>
+    <line x1="400" y1="0" x2="400" y2="500"/>
+    <line x1="600" y1="0" x2="600" y2="500"/>
+  </g>
+
+  <!-- Neural Mesh Connections -->
+  <g stroke="#38BDF8" stroke-width="1.8" opacity="0.6" fill="none">
+    <path d="M150 350 L280 220 L400 280 L520 160 L680 240"/>
+    <path d="M280 220 L420 120 L520 160"/>
+    <path d="M400 280 L460 380 L620 340 L680 240"/>
+    <path d="M150 350 L260 400 L460 380"/>
+  </g>
+
+  <!-- Synapse Nodes -->
+  <circle cx="150" cy="350" r="16" fill="url(#nodeGlow)"/>
+  <circle cx="150" cy="350" r="5" fill="#38BDF8"/>
+  <circle cx="280" cy="220" r="22" fill="url(#nodeGlow)"/>
+  <circle cx="280" cy="220" r="7" fill="#E0F2FE"/>
+  <circle cx="420" cy="120" r="18" fill="url(#nodeGlow)"/>
+  <circle cx="420" cy="120" r="6" fill="#38BDF8"/>
+  <circle cx="400" cy="280" r="20" fill="url(#nodeGlow)"/>
+  <circle cx="400" cy="280" r="6" fill="#BAE6FD"/>
+  <circle cx="520" cy="160" r="24" fill="url(#nodeGlow)"/>
+  <circle cx="520" cy="160" r="8" fill="#F0F9FF"/>
+  <circle cx="680" cy="240" r="20" fill="url(#nodeGlow)"/>
+  <circle cx="680" cy="240" r="6" fill="#38BDF8"/>
+  <circle cx="460" cy="380" r="16" fill="url(#nodeGlow)"/>
+  <circle cx="460" cy="380" r="5" fill="#7DD3FC"/>
+
+  <!-- Science Tech Label Overlay -->
+  <rect x="40" y="40" width="220" height="34" rx="6" fill="#0B132B" opacity="0.85" stroke="#38BDF8" stroke-width="1"/>
+  <text x="55" y="62" fill="#38BDF8" font-family="sans-serif" font-size="12" font-weight="bold" letter-spacing="1">NEURAL CONSORTIUM 2025</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" height="60" width="240">
+  <g transform="translate(10, 8)">
+    <circle cx="24" cy="24" r="21" fill="#000000"/>
+    <path d="M14 18 L20 32 L25 21 L29 32 L35 18" stroke="#00E5FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+  <!-- Text: wellcome -->
+  <text x="58" y="32" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="900" font-size="21" fill="#000000" letter-spacing="-0.5">wellcome</text>
+  <text x="58" y="47" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="700" font-size="8.5" fill="#00B4D8" letter-spacing="0.8">GLOBAL RESEARCH TRUST</text>
+</svg>

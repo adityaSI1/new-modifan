@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" height="60" width="240">
+  <g transform="translate(10, 5)">
+    <!-- UI Yellow Makara Emblem Circle -->
+    <circle cx="25" cy="25" r="23" fill="#FFCC00" stroke="#E6B800" stroke-width="1.5"/>
+    <!-- Tree of knowledge & Makara buds motif -->
+    <path d="M25 8 C22 14, 15 20, 15 28 C15 34, 19 38, 25 39 C31 38, 35 34, 35 28 C35 20, 28 14, 25 8 Z" fill="#996600"/>
+    <path d="M25 12 C23 16, 18 21, 18 27 C18 31, 21 34, 25 35 C29 34, 32 31, 32 27 C32 21, 27 16, 25 12 Z" fill="#FFCC00"/>
+    <circle cx="25" cy="24" r="4" fill="#996600"/>
+    <circle cx="25" cy="24" r="2" fill="#FFCC00"/>
+    <!-- Foliage side swirls -->
+    <path d="M12 28 C10 24, 14 20, 16 22 C14 26, 18 28, 18 32 C14 34, 12 31, 12 28 Z" fill="#996600"/>
+    <path d="M38 28 C40 24, 36 20, 34 22 C36 26, 32 28, 32 32 C36 34, 38 31, 38 28 Z" fill="#996600"/>
+    <path d="M20 40 Q25 43 30 40 Q25 45 20 40 Z" fill="#996600"/>
+  </g>
+  <!-- Text: UNIVERSITAS INDONESIA -->
+  <text x="68" y="27" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="900" font-size="14" fill="#1E293B" letter-spacing="0.5">UNIVERSITAS</text>
+  <text x="68" y="42" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="900" font-size="14" fill="#EAB308" letter-spacing="0.5">INDONESIA</text>
+  <text x="68" y="52" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="600" font-size="7.5" fill="#64748B" letter-spacing="0.8">FAKULTAS KEDOKTERAN</text>
+</svg>
