@@ -287,7 +287,7 @@ $pubThumbs = ['assets/images/program_fellowship.jpg', 'assets/images/program_mic
                 </div>
                 <h3 class="ini-te-showcase-title"><?= e($cTitle) ?></h3>
                 <p class="small mb-2" style="color:var(--ini-text-muted-light); line-height:1.5;"><?= e($cDesc) ?></p>
-                <div class="small" style="color:rgba(255,255,255,0.75); font-size:12px;">
+                <div class="small" style="color:var(--ini-muted); font-size:12px;">
                   <i class="bi bi-person-badge me-1 text-info" aria-hidden="true"></i><?= e($cCourse['instructor_name'] ?? 'dr. Irawan Satriotomo, Ph.D') ?>
                 </div>
               </div>

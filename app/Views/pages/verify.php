@@ -63,9 +63,9 @@ $isId = ($current_lang ?? 'en') === 'id';
         <!-- Quick Sample Chips -->
         <div class="d-flex flex-wrap align-items-center gap-2 mb-4 pb-3 border-bottom border-white border-opacity-10">
           <span class="small" style="color:var(--ini-text-muted-light); font-size:12px;"><?= $isId ? 'Uji coba sampel:' : 'Sample codes:' ?></span>
-          <button type="button" class="btn btn-sm btn-outline-light font-monospace" style="font-size:11.5px;" onclick="fillAndSearch('INI-2024-0156')">INI-2024-0156 (KTA)</button>
-          <button type="button" class="btn btn-sm btn-outline-light font-monospace" style="font-size:11.5px;" onclick="fillAndSearch('INI-CERT-2025-00412')">INI-CERT-2025-00412</button>
-          <button type="button" class="btn btn-sm btn-outline-light font-monospace" style="font-size:11.5px;" onclick="fillAndSearch('INI-LTR-2026-00018')">INI-LTR-2026-00018</button>
+          <button type="button" class="ini-te-outline-badge font-monospace" style="font-size:11.5px; cursor:pointer; background:#FFFFFF; color:#061E42;" onclick="fillAndSearch('INI-2024-0156')">INI-2024-0156 (KTA)</button>
+          <button type="button" class="ini-te-outline-badge font-monospace" style="font-size:11.5px; cursor:pointer; background:#FFFFFF; color:#061E42;" onclick="fillAndSearch('INI-CERT-2025-00412')">INI-CERT-2025-00412</button>
+          <button type="button" class="ini-te-outline-badge font-monospace" style="font-size:11.5px; cursor:pointer; background:#FFFFFF; color:#061E42;" onclick="fillAndSearch('INI-LTR-2026-00018')">INI-LTR-2026-00018</button>
         </div>
 
         <?php if ($result['hasQuery'] && $result['isValid']): ?>

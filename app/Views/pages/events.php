@@ -187,7 +187,7 @@ $fallbackThumbs = ['assets/images/program_fellowship.jpg', 'assets/images/progra
                 <div>
                   <div class="d-flex flex-wrap gap-2 mb-2">
                     <span class="ini-te-outline-badge"><?= strtoupper(e($evItem['category'] ?? 'EVENT')) ?></span>
-                    <span class="ini-te-outline-badge" style="color:#FFFFFF; border-color:rgba(255,255,255,0.25);"><?= strtoupper(e($evItem['mode'] ?? 'HYBRID')) ?></span>
+                    <span class="ini-te-outline-badge"><?= strtoupper(e($evItem['mode'] ?? 'HYBRID')) ?></span>
                   </div>
                   <h3 class="ini-te-showcase-title"><?= e($evTitle) ?></h3>
                   <div class="ini-te-showcase-meta mb-2">

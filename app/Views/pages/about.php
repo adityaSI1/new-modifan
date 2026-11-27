@@ -242,7 +242,7 @@ $ctaDesc  = Setting::get('about_cta_desc' . $langSuffix, $isId ? 'Jadilah bagian
             <div class="ini-te-timeline-list">
               <?php foreach ($milestones as $mIdx => $ms): ?>
               <div class="ini-te-timeline-row" style="grid-template-columns: 28px minmax(0, 1fr);">
-                <div class="ini-te-node-col"><span class="ini-te-node-dot<?= !empty($ms['active']) ? ' is-urgent' : '' ?>" style="<?= !empty($ms['active']) ? 'background:#FFFFFF; box-shadow:0 0 0 3px rgba(96,165,250,0.65);' : '' ?>"></span></div>
+                <div class="ini-te-node-col"><span class="ini-te-node-dot<?= !empty($ms['active']) ? ' is-urgent' : '' ?>"></span></div>
                 <div class="pb-2">
                   <span class="ini-te-outline-badge mb-1"><?= e($ms['year']) ?></span>
                   <p class="ini-te-subcopy mb-0"><?= e($ms['desc']) ?></p>
@@ -256,7 +256,7 @@ $ctaDesc  = Setting::get('about_cta_desc' . $langSuffix, $isId ? 'Jadilah bagian
           <div id="fast" class="ini-te-panel" data-ini-reveal>
             <span id="privacy"></span>
             <span id="faq"></span>
-            <span class="ini-te-kicker" style="color:#FCA5A5;"><?= $isId ? 'Keselamatan Publik &middot; World Stroke Alliance' : 'Public Safety &middot; World Stroke Alliance' ?></span>
+            <span class="ini-te-kicker" style="color:#B91C1C; border-color:#FECACA; background:#FEF2F2;"><?= $isId ? 'Keselamatan Publik &middot; World Stroke Alliance' : 'Public Safety &middot; World Stroke Alliance' ?></span>
             <h3 class="h4 fw-bold text-white mb-2">
               <?= $isId ? 'Mengapa INI Penting &amp; Protokol <span class="ini-te-accent">FAST Stroke</span>' : 'Why INI Matters &amp; <span class="ini-te-accent">Act FAST</span> Protocol' ?>
             </h3>
